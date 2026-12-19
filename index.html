@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Miracle Sofjan (Myacle) — high school student, gamer, and beginner coder learning from mistakes." />
+  <title>Myacle — Miracle Sofjan</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/Myglce/This-is-the-storage/refs/heads/main/Sancho/2025130809.jpg" type="image/jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="page-shell">
+    <!-- Floating Pill Navbar -->
+    <div class="navbar-wrap">
+      <header class="navbar">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Myacle</span>
+        </a>
+
+        <ul class="nav-links" aria-label="Primary navigation">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#history">History</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="matrix-toggle" class="icon-btn" type="button" title="Toggle Matrix rain" aria-label="Toggle Matrix coding rain">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </button>
+
+          <button id="theme-toggle" class="icon-btn" type="button" title="Switch theme" aria-label="Toggle dark or light mode">
+            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="icon-moon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#history">School History</a>
+        <a href="#gallery">Digital Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <main id="top" class="container">
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-shell">
+          <div class="hero-cover">
+            <img src="https://i.ibb.co/j9QydcnS/image.jpg" alt="Myacle cover banner" />
+            <div class="hero-cover-overlay"></div>
+            <div class="hero-cover-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Respawning • WITA</span>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-top-row">
+              <div class="avatar-wrap">
+                <div class="avatar-ring" aria-hidden="true"></div>
+                <img class="avatar-img" src="https://raw.githubusercontent.com/Myglce/This-is-the-storage/refs/heads/main/Sancho/2025130809.jpg" alt="Miracle Sofjan profile picture" />
+              </div>
+
+              <div class="hero-badges">
+                <span class="pill">Langowan, ID</span>
+                <span class="pill">Class of 2026</span>
+                <span class="pill">Open to Friends</span>
+              </div>
+            </div>
+
+            <h1 class="hero-title">
+              Hello, I'm <span class="gradient-text">Miracle Sofjan</span>
+            </h1>
+
+            <p class="hero-role" aria-live="polite">
+              <span>&gt;</span>
+              <span id="typed-role">High School Student @ SMAN 2 Langowan</span>
+              <span class="typing-cursor" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-subtitle">
+              A young man who keeps failing in his game, but keeps trying to get up again. Learning, laughing, and occasionally exploding while coding.
+            </p>
+
+            <div class="hero-actions">
+              <a href="gallery.html" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                Explore Gallery
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Let's Connect
+              </a>
+            </div>
+
+            <div class="stats-strip">
+              <div class="stat-chip">
+                <div class="stat-value">98%</div>
+                <div class="stat-label">Gaming Power</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-value">88%</div>
+                <div class="stat-label">Eat Consistency</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-value">79%</div>
+                <div class="stat-label">Sleep Recovery</div>
+              </div>
+              <div class="stat-chip">
+                <div class="stat-value">67%</div>
+                <div class="stat-label">Cooking Skill</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION (BENTO) -->
+      <section id="about" class="section">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">// 01 • About Me</div>
+            <h2 class="section-title">A Little Story About Myacle</h2>
+          </div>
+        </div>
+
+        <div class="bento-about">
+          <article class="glass-card about-main reveal">
+            <div>
+              <p>
+                Just a young man who is still in high school, who likes playing games and coding <strong>(coding always makes me explode DX)</strong>. Always try to be better, even when things go wrong — because every mistake is just another lesson.
+              </p>
+              <p style="margin-top: 1rem;">
+                I try not to be too introverted to anyone I meet. I want to make more friends — especially those who share the same chaotic sense of humor as me.
+              </p>
+            </div>
+            <div class="about-tags">
+              <span class="tag">Gamer</span>
+              <span class="tag">Learning to Code</span>
+              <span class="tag">High Schooler</span>
+              <span class="tag">Humor Enjoyer</span>
+              <span class="tag">Never Stops Trying</span>
+            </div>
+          </article>
+
+          <aside class="glass-card terminal-card reveal" aria-label="Interactive profile code card">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-tabs">
+                <button class="tab-btn active" type="button" data-tab="json">myacle.json</button>
+                <button class="tab-btn" type="button" data-tab="facts">mood.sh</button>
+              </div>
+            </div>
+
+            <pre class="terminal-body" data-panel="json">{
+  <span class="t-key">"alias"</span>: <span class="t-str">"Myacle"</span>,
+  <span class="t-key">"name"</span>: <span class="t-str">"Miracle Sofjan"</span>,
+  <span class="t-key">"school"</span>: <span class="t-str">"SMAN 2 Langowan"</span>,
+  <span class="t-key">"gaming_level"</span>: <span class="t-num">98</span>,
+  <span class="t-key">"coding_status"</span>: <span class="t-str">"exploding DX"</span>,
+  <span class="t-key">"open_to_friends"</span>: <span class="t-bool">true</span>
+}</pre>
+
+            <pre class="terminal-body hidden" data-panel="facts"><span class="t-cmt"># daily routine</span>
+<span class="t-key">$</span> wake_up --delay=<span class="t-num">15m</span>
+<span class="t-key">$</span> eat --priority=<span class="t-str">"high"</span>
+<span class="t-key">$</span> play_games --retry=<span class="t-bool">always</span>
+<span class="t-key">$</span> code --expect=<span class="t-str">"bug_explosion"</span>
+<span class="t-key">$</span> sleep --recharge=<span class="t-num">79%</span></pre>
+
+            <div class="terminal-footer">
+              <span>Respawns: <strong id="respawn-count" style="color: #7dd3fc;">127</strong></span>
+              <button id="respawn-btn" class="respawn-btn" type="button">+ Respawn</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SKILLS SECTION -->
+      <section id="skills" class="section">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">// 02 • Stats</div>
+            <h2 class="section-title">Skills Set</h2>
+            <p class="section-desc">Totally serious, scientifically verified life stats.</p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 0-4 4v1H6a3 3 0 0 0 0 6h12a3 3 0 0 0 0-6h-2V6a4 4 0 0 0-4-4z"></path>
+                  <path d="M6 13v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-5"></path>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="skill-name">Cooking</h3>
+              <p class="skill-note">Surviving in the kitchen without burning the house.</p>
+            </div>
+            <div>
+              <div class="skill-meter-head">
+                <span class="skill-note">Level</span>
+                <span class="skill-percent" data-target="67">0%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-target="67"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card featured reveal">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="12" x2="10" y2="12"></line>
+                  <line x1="8" y1="10" x2="8" y2="14"></line>
+                  <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                  <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                  <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                </svg>
+              </div>
+              <span class="skill-badge">TOP STAT</span>
+            </div>
+            <div>
+              <h3 class="skill-name">Gaming</h3>
+              <p class="skill-note">Keeps losing, keeps queuing, never surrenders.</p>
+            </div>
+            <div>
+              <div class="skill-meter-head">
+                <span class="skill-note">Level</span>
+                <span class="skill-percent" data-target="98">0%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-target="98"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="skill-name">Sleep</h3>
+              <p class="skill-note">Essential cooldown to recover from daily quests.</p>
+            </div>
+            <div>
+              <div class="skill-meter-head">
+                <span class="skill-note">Level</span>
+                <span class="skill-percent" data-target="79">0%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-target="79"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-top">
+              <div class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                  <path d="M7 2v20"></path>
+                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h3 class="skill-name">Eat</h3>
+              <p class="skill-note">Fueling the brain for gaming and debugging DX.</p>
+            </div>
+            <div>
+              <div class="skill-meter-head">
+                <span class="skill-note">Level</span>
+                <span class="skill-percent" data-target="88">0%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-target="88"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCHOOL HISTORY SECTION -->
+      <section id="history" class="section">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">// 03 • Education</div>
+            <h2 class="section-title">School History</h2>
+            <p class="section-desc">Chapters along the way from elementary to high school.</p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="glass-card school-card reveal">
+            <div class="school-top">
+              <div class="school-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <span class="school-year">2016 - 2020</span>
+            </div>
+            <div>
+              <div class="school-stage">Elementary School</div>
+              <h3 class="school-name">SD Negeri Kayuroya</h3>
+            </div>
+            <p class="school-meta">Where the journey started — early memories, friends, and curiosity.</p>
+          </article>
+
+          <article class="glass-card school-card reveal">
+            <div class="school-top">
+              <div class="school-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <span class="school-year">2020 - 2023</span>
+            </div>
+            <div>
+              <div class="school-stage">Junior High School</div>
+              <h3 class="school-name">SMP Advent Watulaney</h3>
+            </div>
+            <p class="school-meta">Leveling up through new challenges, games, and growing friendships.</p>
+          </article>
+
+          <article class="glass-card school-card is-current reveal">
+            <div class="school-top">
+              <div class="school-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <span class="school-year">2023 - 2026</span>
+            </div>
+            <div>
+              <div class="school-stage">Senior High School</div>
+              <h3 class="school-name">SMA Negeri 2 Langowan</h3>
+            </div>
+            <p class="school-meta">Current chapter: surviving assignments, gaming, and learning to code.</p>
+            <div class="current-indicator">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Current Chapter</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALLERY PREVIEW SECTION -->
+      <section id="gallery" class="section">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-eyebrow">// 04 • Moments</div>
+            <h2 class="section-title">Digital Gallery</h2>
+            <p class="section-desc">A quick look at snapshots from the collection. Click any photo to zoom in.</p>
+          </div>
+          <a href="gallery.html" class="btn btn-secondary">
+            Open Full Gallery
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <div class="gallery-item" data-lightbox data-title="Snapshot 01 — Myacle Gallery">
+            <img src="https://raw.githubusercontent.com/Myglce/This-is-the-storage/refs/heads/main/Sancho/2025053627.jpg" alt="Myacle gallery photo 1" loading="lazy" />
+            <div class="gallery-overlay">
+              <p class="gallery-overlay-title">Snapshot 01</p>
+              <p class="gallery-overlay-sub">Click to view fullscreen</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-lightbox data-title="Snapshot 02 — Myacle Gallery">
+            <img src="https://raw.githubusercontent.com/Myglce/This-is-the-storage/refs/heads/main/Sancho/2025013903.jpg" alt="Myacle gallery photo 2" loading="lazy" />
+            <div class="gallery-overlay">
+              <p class="gallery-overlay-title">Snapshot 02</p>
+              <p class="gallery-overlay-sub">Click to view fullscreen</p>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-lightbox data-title="Snapshot 03 — Myacle Gallery">
+            <img src="https://raw.githubusercontent.com/Myglce/This-is-the-storage/refs/heads/main/Sancho/2025013830.jpg" alt="Myacle gallery photo 3" loading="lazy" />
+            <div class="gallery-overlay">
+              <p class="gallery-overlay-title">Snapshot 03</p>
+              <p class="gallery-overlay-sub">Click to view fullscreen</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="section">
+        <div class="glass-card contact-panel reveal">
+          <div class="section-eyebrow" style="justify-content: center;">// 05 • Connect</div>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-desc" style="margin-inline: auto;">
+            Feel free to reach out via social media or messaging apps. I'm always open to making new friends!
+          </p>
+
+          <div class="contact-grid">
+            <a href="https://t.me/myaclegenteng" target="_blank" rel="noopener noreferrer" class="social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.94z"/>
+                  </svg>
+                </div>
+                <div style="min-width:0;">
+                  <p class="social-name">Telegram</p>
+                  <p class="social-handle">@myaclegenteng</p>
+                </div>
+              </div>
+              <button class="copy-btn" type="button" data-copy="@myaclegenteng" title="Copy username" aria-label="Copy Telegram username">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </a>
+
+            <a href="https://www.instagram.com/aclezyrex/" target="_blank" rel="noopener noreferrer" class="social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                  </svg>
+                </div>
+                <div style="min-width:0;">
+                  <p class="social-name">Instagram</p>
+                  <p class="social-handle">@aclezyrex</p>
+                </div>
+              </div>
+              <button class="copy-btn" type="button" data-copy="@aclezyrex" title="Copy handle" aria-label="Copy Instagram handle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </a>
+
+            <a href="https://github.com/MyacleZynx" target="_blank" rel="noopener noreferrer" class="social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  </svg>
+                </div>
+                <div style="min-width:0;">
+                  <p class="social-name">GitHub</p>
+                  <p class="social-handle">MyacleZynx</p>
+                </div>
+              </div>
+              <button class="copy-btn" type="button" data-copy="MyacleZynx" title="Copy username" aria-label="Copy GitHub username">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        <p>&copy; 2025 <strong>Myacle</strong>. Deserve to be enjoyed.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- FLOATING CLOCK & MUSIC PLAYER -->
+  <aside class="player-dock" aria-label="Clock and music player">
+    <div class="clock-pill">
+      <span class="clock-live" aria-hidden="true"></span>
+      <span id="clock-text">00:00:00 WITA</span>
+    </div>
+
+    <div id="player-card" class="player-card">
+      <div class="player-row">
+        <img class="player-cover" src="https://raw.githubusercontent.com/Myglce/This-is-the-storage/main/Sancho/2026030003.jpg" alt="Song cover" />
+
+        <div class="player-meta">
+          <div class="player-title-row">
+            <h3 class="player-title">Culik aku dong tante</h3>
+            <div class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <p class="player-artist">Mala Agatha</p>
+          <div id="time-display" class="player-time">0:00 / 0:00</div>
+        </div>
+
+        <div class="player-controls">
+          <button id="loop-btn" class="mini-btn" type="button" title="Toggle loop" aria-label="Toggle loop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </button>
+
+          <button id="mute-btn" class="mini-btn" type="button" title="Mute or unmute" aria-label="Mute or unmute">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+
+          <button id="play-btn" class="play-btn" type="button" aria-label="Play or pause music">
+            <svg id="play-icon" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-progress">
+        <input id="progress-bar" type="range" min="0" max="100" value="0" aria-label="Seek music progress" />
+        <div id="progress-fill" class="player-progress-fill"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close lightbox">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <span id="lightbox-title">Photo</span>
+        <span id="lightbox-index" class="font-mono">1 / 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO SOURCE -->
+  <audio id="bg-music" preload="metadata" src="https://raw.githubusercontent.com/Myglce/This-is-the-storage/main/Sancho/2026025712.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
